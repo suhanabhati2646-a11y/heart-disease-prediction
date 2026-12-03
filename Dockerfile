@@ -16,4 +16,4 @@ COPY heart_logistic_model.rds /app/heart_logistic_model.rds
 
 EXPOSE 10000
 
-CMD ["R", "-e", "plumber::pr('api.R') |> plumber::pr_run(host='0.0.0.0', port=as.integer(Sys.getenv('PORT', '10000')))"]
+CMD ["R", "-e", "pr <- plumber::plumb('api.R'); pr$run(host='0.0.0.0', port=as.integer(Sys.getenv('PORT', '10000')))"]
