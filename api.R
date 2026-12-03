@@ -1,5 +1,6 @@
 
 library(plumber)
+library(caret)
 
 # Load the saved model and training-data structure
 model_bundle <- readRDS("heart_logistic_model.rds")
