@@ -1,4 +1,3 @@
-
 FROM rocker/r-ver:4.4.2
 
 RUN apt-get update && apt-get install -y \
@@ -7,7 +6,10 @@ RUN apt-get update && apt-get install -y \
     libxml2-dev \
     && rm -rf /var/lib/apt/lists/*
 
-RUN R -e "install.packages(c('plumber', 'caret'), repos='https://cloud.r-project.org')"
+RUN R -e "install.packages('plumber', repos='https://cloud.r-project.org', dependencies=TRUE)" && \
+    R -e "stopifnot(requireNamespace('plumber', quietly=TRUE))"
+
+RUN R -e "install.packages('caret', repos='https://cloud.r-project.org', dependencies=TRUE)"
 
 WORKDIR /app
 
